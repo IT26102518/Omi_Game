@@ -5,6 +5,7 @@
 #include "deck.h"
 #include "shuffle.h"
 #include "deal.h"
-
+#include "display.h"
+#include "player.h"
 
 #endif
