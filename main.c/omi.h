@@ -3,5 +3,8 @@
 
 #include "card.h"
 #include "deck.h"
+#include "shuffle.h"
+#include "deal.h"
+
 
 #endif
