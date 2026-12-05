@@ -3,7 +3,7 @@
 
 #include "card.h"
 
-void display_hand(card hand[], int player, int num_of_cards);
+void display_hand(card hand[], int player);
 
 #endif
 

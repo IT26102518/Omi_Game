@@ -3,6 +3,6 @@
 
 #include "card.h"
 
-int player_card(card hand[], int lead_suit, int has_lead);
+int choose_human_card(card hand[],int player_card[],  int lead_suit, int has_lead);
 
 #endif

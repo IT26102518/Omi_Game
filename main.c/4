@@ -1,0 +1,41 @@
+#include <stdlib.h>
+#include "player.h"
+
+int player_card(card hand[], int lead_suit, int has_lead)
+{
+	int choice;
+	int has_led_suit = 0;
+
+	//chech whether the player has a card of the led suit
+	if (has_lead == 1)
+	{
+		for (int i =; i < CARD_PER_PLAYER; i++)
+		{
+			if (hand[i].rank != -1 && hand[i].suit == lead_suit)
+			{
+				has_led_suit = 1;
+				break;
+			}
+		}
+	}
+
+	//ask the player to select a card
+	while (1)
+	{
+		printf("\nSelect a card (1-8): ");
+
+		//check invalid output
+		if (scanf("%d", &choice) != 1)
+		{
+			int ch;
+
+			if (feof(stdin))
+			{
+				return -1;
+			}
+
+			while ((ch = getchar()) != '\n' && ch != EOF)
+			{
+			}
+
+

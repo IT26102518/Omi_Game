@@ -1,49 +1,79 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include "player.h"
 
-int player_card(card hand[], int lead_suit, int has_lead)
+int choose_human_card(card hand[],int player_card[],  int lead_suit, int has_lead)
 {
-	int valid_cards[CARD_PER_PLAYER];
-	int count = 0;
+	int choice;
+	int has_led_suit = 0;
 
-	for (int i = 0; i < CARD_PER_PLAYER; i++)
-	{
-                //skip cards that have already been played 
-		if (hand[i].rank == -1)
-		{
-			continue;
-		}
-
-		//any card is allowed(if this the first card)
-		if (!has_lead)
-		{
-			valid_cards[count] = i;
-			count++;
-		}
-
-		else if (hand[i].suit == lead_suit)
-		{
-			valid_cards[count] = i;
-			count++;
-		}
-	}
-
-	//any remaing card can be played(if no card matches the lead suit)
-	if (count == 0)
+	// chack whether the player has a card of the led suit
+	if (has_lead ==1)
 	{
 		for (int i = 0; i < CARD_PER_PLAYER; i++)
 		{
-			if (hand[i].rank != -1)
+			if (hand[i].rank != -1 &&hand[i].suit == lead_suit)
 			{
-				valid_cards[count] = i;
-				count++;
+				has_led_suit = 1;
+				break;
 			}
 		}
 	}
 
-	//randomly choose one valid card
-        int random_card = rand() % count;
+	//ask the player to select a crad
+	while (1)
+	{
+		//we start 1 to 8 beacuse we ask this from a human player
+		printf("\nSelect acard (1-8): ");
 
-	return valid_cards[random_card];
+		//check invalid input
+		if (scanf("%d", &choice) != 1)
+		{
+		
+			int ch;
+
+			if (feof(stdin))
+			{
+				return -1;
+			}
+
+			while ((ch = getchar()) != '\n' && ch != EOF)
+			{
+			}
+
+			printf("INvalid Inpit\nEnter a number\n");
+			continue;
+		}
+
+		// check whether the selcted number is valid
+		if (choice < 1 || choice > CARD_PER_PLAYER)
+		{
+		       printf("Invalid Choice\nSelect between 1 and 8\n");
+		       continue;
+	        }
+
+	        //convert the user's choice to an array index
+		choice = choice - 1;
+
+	        //check whether the card has already been played
+		if (hand[choice].rank == -1)
+	        {
+		       printf("That card has already been played\n");
+	               continue;
+	        }
+
+                //check whether the player must follow the led suit
+		if (has_led_suit == 1 && hand[choice].suit != lead_suit)
+		{
+                        printf("You must folow the led suit\n");
+			continue;
+		}		
+
+		//the selection is valid
+		return choice;
+	}
 }
 
+	
+
+	        	

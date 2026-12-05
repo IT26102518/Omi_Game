@@ -5,7 +5,9 @@
 #include "deck.h"
 #include "shuffle.h"
 #include "deal.h"
+#include "trump.h"
 #include "display.h"
 #include "player.h"
+#include "computer.h"
 
 #endif

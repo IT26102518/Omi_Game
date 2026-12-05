@@ -1,0 +1,83 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include "omi.h"
+
+int main(void)
+{
+	srand(time(NULL));
+
+	//create the deck
+	card deck[DECK_SIZE];
+
+	//store cards belonging to all four players
+	card hands[NUM_OF_PLAYERS][CARD_PER_PLAYER];
+        
+        int next_card = 0;
+
+	//create deck
+	create_deck(deck);
+	printf("\nFULL DECK\n\n");
+	for (int i = 0; i < DECK_SIZE; i++)
+	{
+		display_card(deck[i]);
+		printf("\n");
+	}
+        
+        printf("\nTotal number of cards: %d\n", DECK_SIZE);
+
+	//shuffle the deck
+	shuffle_deck(deck);
+	printf("\nDeck shuffled successfully\n");
+	printf("\nSHUFFLED DECK\n\n");
+	for (int i = 0; i < DECK_SIZE; i++)
+	{
+		display_card(deck[i]);
+		printf("\n");
+	}
+       	
+	//distibute the first four cards to each player
+	deal_cards(deck, hand, &next_card, 4);
+	ptintf("\nFISRT FOUR CARDS\n");
+        
+	int trump_selector = 0;
+	int trump = select_trump(trump_selector);
+
+	//distribute the remaining four cards to each player
+	deal_cards(deck, hands, &next_card, 4);
+	printf("\nComplete player hands\n");
+
+	//display the human player's cards
+	display_hand(hands[0], 0);
+
+	//first player leads so no suit has been led yet
+	int lead_suit = -1;
+	int has_lead = 0;
+
+	//get the human player's card selection
+	int selected_index = choice_human_card(hands[0], lead_suit, has_lead);
+
+	if (selected_index == -1)
+	{
+		printf("Game end\n");
+		return1;
+	}
+
+	//store the selected card
+	card played_card = hands[0][selected_index];
+	
+	printf("\nYou Played: ");
+	display_card(played_card);
+	printf("\n");
+
+	//mark the crad as played 
+	hands[0][selected_index].rank = -1;
+
+	printf("\nYour remaining cards: \n");
+	display_hands(hands[0], 0);
+
+	printf("\nTrump Suit: %s\n", suit_name(trump));
+
+	
+	return 0;
+}

@@ -13,9 +13,12 @@ typedef struct
 }card;
 
 //function declarations
-const char *suit_n(int suit);
-const char *rank_n(int rank);
+const char *suit_name(int suit);
+const char *rank_name(int rank);
 
 void display_card(card card);
+void create_deck(card deck[]);
+
+card empty_card(void);
 
 #endif
